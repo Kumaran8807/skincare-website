@@ -1,4 +1,4 @@
- .navbar {
+.navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,6 +16,7 @@
   align-items: center;
   gap: 8px;
   color: #6a0dad;
+  cursor: pointer;
 }
 
 .logo h2 {
@@ -28,23 +29,47 @@
   color: white;
   padding: 6px 10px;
   border-radius: 50%;
+  transition: 0.3s;
+}
+
+.logo:hover .logo-icon {
+  transform: rotate(20deg) scale(1.1);
 }
 
 /* Nav Links */
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 25px;
+  gap: 30px;
 }
 
-.nav-links li {
-  cursor: pointer;
+.nav-links li a {
+  text-decoration: none;
+  color: black;
   font-weight: 500;
+  position: relative;
+  padding: 5px 0;
   transition: 0.3s;
 }
 
-.nav-links li:hover {
+/* Underline Hover Animation */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #6a0dad;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
   color: #6a0dad;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
 }
 
 /* Right Section */
@@ -58,21 +83,34 @@
   display: flex;
   align-items: center;
   background: #f3eaff;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: 20px;
+  transition: 0.3s;
+}
+
+.search-box:hover {
+  background: #e7d2ff;
 }
 
 .search-box input {
   border: none;
   outline: none;
   background: transparent;
-  margin-left: 5px;
+  margin-left: 8px;
 }
 
+/* Cart */
 .cart {
   position: relative;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 20px;
+  color: black;
+  transition: 0.3s;
+}
+
+.cart:hover {
+  color: #6a0dad;
+  transform: scale(1.1);
 }
 
 .cart-count {
@@ -86,21 +124,23 @@
   border-radius: 50%;
 }
 
+/* Login Button */
 .login-btn {
   background: #6a0dad;
   color: white;
-  border: none;
   padding: 8px 18px;
   border-radius: 8px;
-  cursor: pointer;
+  text-decoration: none;
   transition: 0.3s;
 }
 
 .login-btn:hover {
   background: #5409a3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(106, 13, 173, 0.3);
 }
 
-/* Mobile Responsive */
+/* Mobile */
 .menu-icon {
   display: none;
   font-size: 20px;

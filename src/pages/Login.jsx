@@ -28,7 +28,7 @@ const Login = () => {
             <label>Email Address</label>
             <input 
               type="email" 
-              placeholder="name@example.com"
+              placeholder="Enter your gmail"
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
               required 
